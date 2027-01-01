@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOYA — Carnets de route vivants</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2F5241" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="logo">VOYA <span class="hand">terrain & papier</span></div>
+  <div class="nav-actions">
+    <button class="btn" onclick="showView('explore')">Explorer</button>
+    <button class="btn" onclick="showView('trip')">Roadtrip</button>
+    <button class="btn" onclick="showView('group')">Groupe & Splitwise</button>
+    <button class="btn btn-pine" onclick="showView('offline')">Sur Place (Offline)</button>
+    <button class="btn" onclick="toggleDarkMode()" title="Mode Feu de camp">🌙</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- VUE 1 : EXPLORE / VIBE MATCHER -->
+  <section id="view-explore">
+    <div class="hero">
+      <span class="stamp">Édition 2027 • Zéro blabla IA</span>
+      <h1>Les roadtrips que l'IA <em>ne peut pas vivre.</em></h1>
+      <p style="color: var(--ink-muted); max-width: 620px;">
+        Vrais tickets de caisse, parkings van testés, Plans B météo et gestion de groupe sans prise de tête sur WhatsApp.
+      </p>
+    </div>
+
+    <div class="pills" id="mood-filters">
+      <button class="pill active" onclick="filterMood('ALL', this)">Tous</button>
+      <button class="pill" onclick="filterMood('Vanlife', this)">🚐 Vanlife</button>
+      <button class="pill" onclick="filterMood('Villages paumes', this)">🏡 Villages paumés</button>
+      <button class="pill" onclick="filterMood('Budget systeme D', this)">💸 Budget système D</button>
+      <button class="pill" onclick="filterMood('Manger local', this)">🍷 Manger local</button>
+      <button class="pill" onclick="filterMood('Nature', this)">🌲 Nature</button>
+    </div>
+
+    <div class="grid" id="catalogue-grid"></div>
+
+    <!-- Capture Lead -->
+    <div class="card" style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;">
+      <div>
+        <h3 class="serif">Recevoir la check-list Van & Roadtrip (PDF gratuit)</h3>
+        <p style="color: var(--ink-muted); font-size: 0.9rem;">Zéro spam. Uniquement les indispensables terrain vérifiés.</p>
+      </div>
+      <form onsubmit="submitLead(event)" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <input type="email" id="lead-email" class="input-text" placeholder="ton@email.com" required />
+        <button type="submit" class="btn btn-primary">Recevoir</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- VUE 2 : ROADTRIP INTERACTIF -->
+  <section id="view-trip" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+      <div>
+        <span class="stamp" id="trip-badge">Algarve & Alentejo</span>
+        <h2 class="serif" id="trip-title" style="font-size:2rem; margin-top:0.3rem;"></h2>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button class="btn btn-ochre" id="btn-plan-b" onclick="togglePlanB()">☔ Activer Plan B Météo</button>
+        <button class="btn" onclick="openWrapped()">✨ Travel Wrapped</button>
+      </div>
+    </div>
+
+    <div class="pills" id="variante-pills">
+      <button class="pill active" onclick="setVariante('ALL', this)">Toutes variantes</button>
+      <button class="pill" onclick="setVariante('Express', this)">⚡ Express</button>
+      <button class="pill" onclick="setVariante('Classique', this)">🗺️ Classique</button>
+      <button class="pill" onclick="setVariante('Secret', this)">🤫 Hors Sentiers</button>
+    </div>
+
+    <div id="map"></div>
+
+    <h3 class="serif" style="margin: 1.5rem 0 0.75rem;">Itinéraire jour par jour</h3>
+    <div id="steps-container"></div>
+
+    <h3 class="serif" style="margin: 1.5rem 0 0.75rem;">3 Tickets de caisse réels (7 jours)</h3>
+    <div class="grid" id="tickets-container"></div>
+
+    <h3 class="serif" style="margin: 1.5rem 0 0.75rem;">Carnet d'adresses vérifiées</h3>
+    <div class="grid" id="addresses-container"></div>
+  </section>
+
+  <!-- VUE 3 : TRIAGE SOCIAL & SPLITWISE -->
+  <section id="view-group" class="hidden">
+    <h2 class="serif" style="font-size:1.8rem; margin-bottom:1rem;">Triage entre potes & Splitwise</h2>
+    <div class="card">
+      <h3 class="serif">Partager le carnet du groupe (JSON)</h3>
+      <p style="font-size:0.9rem; color:var(--ink-muted); margin-bottom:0.75rem;">Sauvegardé en local sur votre téléphone. Exportez pour l'envoyer sur votre groupe.</p>
+      <button class="btn" onclick="exportGroupData()">📤 Exporter JSON</button>
+      <button class="btn" onclick="importGroupData()">📥 Importer JSON</button>
+    </div>
+
+    <div class="card">
+      <h3 class="serif">Ajouter une dépense partagée</h3>
+      <form onsubmit="addExpense(event)" style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+        <input type="text" id="exp-payer" class="input-text" placeholder="Payé par (ex: Camille)" required />
+        <input type="text" id="exp-label" class="input-text" placeholder="Quoi ? (ex: Plein diesel)" required />
+        <input type="number" id="exp-amount" class="input-text" placeholder="Montant €" step="0.01" required />
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+      </form>
+      <div id="splitwise-summary" style="margin-top:1rem;"></div>
+    </div>
+  </section>
+
+  <!-- VUE 4 : MODE SUR PLACE (OFFLINE) -->
+  <section id="view-offline" class="hidden">
+    <div class="address-giant">
+      📍 QG Logement : Rua da Praia 14, Sagres (Code boîte : 4820#)
+    </div>
+    <h3 class="serif" style="margin: 1.5rem 0 0.75rem;">Logistique & Survie locale</h3>
+    <div class="grid" id="offline-logistics"></div>
+    <h3 class="serif" style="margin: 1.5rem 0 0.75rem;">Check-list du départ</h3>
+    <div class="card" id="offline-checklist"></div>
+  </section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
