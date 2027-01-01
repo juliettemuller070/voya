@@ -1,0 +1,119 @@
+:root {
+  --bg-paper: #F6F2EA;
+  --bg-card: #FFFCF7;
+  --border: #E2DACB;
+  --ink: #1E1F1C;
+  --ink-muted: #5C5951;
+  --terracotta: #D95334;
+  --pine: #2F5241;
+  --ochre: #E5A93B;
+  --slate: #355C7D;
+}
+
+body.dark-mode {
+  --bg-paper: #181A17;
+  --bg-card: #222520;
+  --border: #363932;
+  --ink: #F2ECE1;
+  --ink-muted: #A9A49A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  line-height: 1.6;
+  background-image: radial-gradient(rgba(30,31,28,0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+h1, h2, h3, .serif { font-family: 'Fraunces', serif; }
+.mono { font-family: 'Space Mono', monospace; }
+.hand { font-family: 'Caveat', cursive; font-size: 1.25rem; color: var(--terracotta); }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 1.25rem; }
+
+/* Navigation */
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.25rem; border-bottom: 1px solid var(--border);
+  background: var(--bg-card); position: sticky; top: 0; z-index: 100;
+}
+.logo { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; }
+.nav-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+/* Boutons tactiles à ombre franche */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.55rem 1rem; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600; font-size: 0.9rem; cursor: pointer;
+  background: var(--bg-card); color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 10px;
+  box-shadow: 3px 3px 0px var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s;
+  text-decoration: none;
+}
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--ink); }
+.btn-primary { background: var(--terracotta); color: #fff; }
+.btn-pine { background: var(--pine); color: #fff; }
+.btn-ochre { background: var(--ochre); color: #1E1F1C; }
+
+/* Cartes organiques & Tampons */
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 24px 10px 24px 10px;
+  padding: 1.25rem; margin-bottom: 1rem;
+}
+.stamp {
+  display: inline-block; padding: 0.2rem 0.6rem;
+  border: 2px solid var(--pine); color: var(--pine);
+  font-family: 'Space Mono', monospace; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; transform: rotate(-3deg); border-radius: 4px;
+}
+.stamp.alert { border-color: var(--terracotta); color: var(--terracotta); }
+
+/* Hero */
+.hero { padding: 2.5rem 0 1.5rem; }
+.hero h1 { font-size: clamp(2rem, 4.5vw, 3.3rem); line-height: 1.1; margin: 0.75rem 0; }
+.hero h1 em { color: var(--terracotta); font-style: italic; }
+
+/* Grille Catalogue */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.25rem; }
+.arche-img {
+  width: 100%; height: 190px; object-fit: cover;
+  border-radius: 120px 120px 12px 12px; margin-bottom: 0.85rem;
+  border: 1px solid var(--border);
+}
+
+/* Filtres & Onglets */
+.pills { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
+.pill {
+  padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--bg-card); cursor: pointer; font-size: 0.85rem; font-weight: 600;
+}
+.pill.active { background: var(--pine); color: #fff; border-color: var(--pine); }
+
+/* Carte Leaflet vintage */
+#map { height: 340px; width: 100%; border-radius: 20px; border: 1px solid var(--border); margin: 1rem 0; z-index: 1; }
+.leaflet-tile-pane { filter: sepia(22%) contrast(95%) saturate(85%); }
+
+/* Paywall flouté */
+.locked-box {
+  background: repeating-linear-gradient(-45deg, var(--bg-paper), var(--bg-paper) 10px, var(--bg-card) 10px, var(--bg-card) 20px);
+  border: 2px dashed var(--terracotta); border-radius: 20px; padding: 1.5rem; text-align: center;
+}
+.input-text {
+  padding: 0.6rem 0.9rem; border: 1.5px solid var(--ink); border-radius: 8px;
+  font-family: 'Space Mono', monospace; background: var(--bg-card); color: var(--ink);
+}
+
+/* Mode Sur Place */
+.address-giant {
+  font-family: 'Fraunces', serif; font-size: 1.8rem; padding: 1.25rem;
+  background: var(--pine); color: #F6F2EA; border-radius: 16px; text-align: center;
+}
+
+.hidden { display: none !important; }
