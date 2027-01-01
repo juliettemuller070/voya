@@ -1,0 +1,21 @@
+{
+  "name": "VOYA — Carnet de Route",
+  "short_name": "VOYA",
+  "description": "Les roadtrips que l'IA ne peut pas vivre. Carnets de route interactifs et hors-ligne.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F2EA",
+  "theme_color": "#2F5241",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192/2F5241/F6F2EA?text=VOYA",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512/2F5241/F6F2EA?text=VOYA",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
